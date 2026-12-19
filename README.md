@@ -26,9 +26,9 @@
 
 | | |
 | --- | --- |
-| Video (3 minutes) | `<add link>` |
+| Video (3 minutes) | [Video](https://drive.google.com/file/d/1VYQD1BhDtL4ji9N2EeXchUXjEr36yYWd/view?usp=drive_link) |
 | Live app | https://neev-adaptive-tutor.onrender.com/ |
-| Slides (PDF) | [docs/slides.pdf](docs/slides.pdf) |
+| Slides (PDF) | [docs/slides.pdf](https://docs.google.com/presentation/d/1q7huvENy7m2GT7dKhS6lKeI2TOaFUpY2/edit?usp=drive_link&ouid=112979445376475052509&rtpof=true&sd=true) |
 | Problem statement | PS-03 · Adaptive Tutoring from Past Mistakes ([all statements](https://www.buildathon.studio1hq.com/problem-statements)) |
 
 ## The problem
