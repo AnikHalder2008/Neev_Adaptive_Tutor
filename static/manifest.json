@@ -1,0 +1,17 @@
+{
+  "name": "Neev — Adaptive Tutoring from Past Mistakes",
+  "short_name": "Neev",
+  "description": "Adaptive AI tutor that remembers why each student got something wrong and plans the next lesson around it.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#f6f8fc",
+  "theme_color": "#2563eb",
+  "icons": [
+    {
+      "src": "/static/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

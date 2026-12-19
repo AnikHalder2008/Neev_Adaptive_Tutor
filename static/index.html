@@ -1,0 +1,619 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#2563eb" />
+  <title>Neev — Adaptive Tutor from Past Mistakes</title>
+  <link rel="manifest" href="/manifest.json" />
+  <link rel="icon" href="/static/icon.svg" type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Bengali:wght@400;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/static/styles.css?v=13" />
+</head>
+<body class="neev-mesh-bg">
+  <!-- Ambient drifting caustic orbs (non-interactive, behind workspace) -->
+  <div class="neev-caustic caustic-1" aria-hidden="true"></div>
+  <div class="neev-caustic caustic-2" aria-hidden="true"></div>
+  <!-- ENTRY / AUTH VIEW -->
+  <section id="authView" class="auth-shell">
+    <div class="auth-card">
+      <div class="brand auth-brand">
+        <div class="logo-mark">N</div>
+        <div>
+          <h1>Neev</h1>
+          <p class="subtitle" data-i18n="brand.authTagline">Adaptive tutoring that remembers <em>why</em> you got it wrong</p>
+        </div>
+      </div>
+
+      <div class="auth-tabs">
+        <button id="showLoginTab" class="auth-tab active" type="button" data-i18n="auth.loginTab">Log In</button>
+        <button id="showSignupTab" class="auth-tab" type="button" data-i18n="auth.signupTab">Sign Up</button>
+      </div>
+
+      <form id="loginForm" class="auth-form">
+        <div class="form-row">
+          <label for="loginEmail" data-i18n="auth.emailLabel">Email ID</label>
+          <input id="loginEmail" type="email" required placeholder="student@example.com" data-i18n-placeholder="auth.emailPlaceholder" />
+        </div>
+        <div class="form-row">
+          <label for="loginPassword" data-i18n="auth.passwordLabel">Password</label>
+          <input id="loginPassword" type="password" required placeholder="Enter your password" data-i18n-placeholder="auth.passwordPlaceholder" />
+        </div>
+        <button type="submit" class="btn btn-primary btn-block" data-i18n="auth.loginBtn">Log In to Neev</button>
+      </form>
+
+      <form id="signupForm" class="auth-form hidden">
+        <div class="form-row">
+          <label for="signupName" data-i18n="auth.nameLabel">Full Name</label>
+          <input id="signupName" type="text" required placeholder="e.g. Arjun Das" data-i18n-placeholder="auth.namePlaceholder" />
+        </div>
+        <div class="form-row">
+          <label for="signupEmail" data-i18n="auth.emailLabel">Email ID</label>
+          <input id="signupEmail" type="email" required placeholder="arjun@example.com" data-i18n-placeholder="auth.emailPlaceholder" />
+        </div>
+        <div class="form-row">
+          <label for="signupPassword" data-i18n="auth.signupPasswordLabel">Password (min 6 chars)</label>
+          <input id="signupPassword" type="password" minlength="6" required placeholder="Create password" data-i18n-placeholder="auth.signupPasswordPlaceholder" />
+        </div>
+        <div class="grid-2">
+          <div class="form-row">
+            <label for="signupClass" data-i18n="auth.classLabel">Class</label>
+            <select id="signupClass" required>
+              <option value="9">Class 9</option>
+              <option value="10" selected>Class 10</option>
+              <option value="11">Class 11</option>
+              <option value="12">Class 12</option>
+            </select>
+          </div>
+          <div class="form-row">
+            <label for="signupBoard" data-i18n="auth.boardLabel">Board</label>
+            <select id="signupBoard" required>
+              <option value="CBSE" selected>CBSE</option>
+              <option value="ICSE">ICSE</option>
+              <option value="State Board">State Board</option>
+            </select>
+          </div>
+        </div>
+        <button type="submit" class="btn btn-primary btn-block" data-i18n="auth.createAccountBtn">Create Account</button>
+      </form>
+
+      <div class="divider"><span data-i18n="auth.or">or</span></div>
+
+      <button id="guestModeEntryBtn" type="button" class="btn btn-ghost btn-block" data-i18n="auth.guestBtn">
+        Continue as Guest
+      </button>
+
+      <p id="authError" class="error-text hidden"></p>
+    </div>
+  </section>
+
+  <!-- GUEST MODE MANDATORY NOTICE MODAL -->
+  <div id="guestModal" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+    <div class="modal-card">
+      <h3 data-i18n="guest.title">Guest Mode Notice</h3>
+      <p data-i18n="guest.body">
+        Your data is deleted after this session. Progress, mistake reasons,
+        quiz scores, and lesson updates in Guest Mode are temporary for the current session only
+        and will be cleared when you leave or reset.
+      </p>
+      <div id="guestAckActions" class="modal-actions">
+        <button id="cancelGuestBtn" type="button" class="btn btn-ghost" data-i18n="guest.cancel">Cancel</button>
+        <button id="ackGuestBtn" type="button" class="btn btn-primary" data-i18n="guest.ack">I Understand, Continue</button>
+      </div>
+      <div id="guestProfilePicker" class="hidden">
+        <div class="grid-2">
+          <div class="form-row">
+            <label for="guestClassSelect" data-i18n="guest.selectClass">Select Class</label>
+            <select id="guestClassSelect">
+              <option value="9">Class 9</option>
+              <option value="10" selected>Class 10</option>
+              <option value="11">Class 11</option>
+              <option value="12">Class 12</option>
+            </select>
+          </div>
+          <div class="form-row">
+            <label for="guestBoardSelect" data-i18n="guest.selectBoard">Select Board</label>
+            <select id="guestBoardSelect">
+              <option value="CBSE" selected>CBSE</option>
+              <option value="ICSE">ICSE</option>
+              <option value="State Board">State Board</option>
+            </select>
+          </div>
+        </div>
+        <button id="startGuestSessionBtn" type="button" class="btn btn-secondary btn-block" data-i18n="guest.startBtn">
+          Start Guest Session
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- PDF VIEWER MODAL -->
+  <div id="pdfModal" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+    <div class="modal-card modal-wide">
+      <div class="card-header-row">
+        <h3 id="pdfModalTitle">Revision PDF</h3>
+        <div class="row-actions">
+          <a id="pdfDownloadLink" class="btn btn-secondary btn-sm" download data-i18n="common.downloadPdf">Download PDF</a>
+          <button id="closePdfModalBtn" type="button" class="btn btn-ghost btn-sm" data-i18n="common.close">Close</button>
+        </div>
+      </div>
+      <iframe id="pdfFrame" class="pdf-frame" title="Revision PDF Viewer"></iframe>
+    </div>
+  </div>
+
+  <!-- MAIN WORKSPACE -->
+  <div id="appShell" class="app-shell hidden">
+    <!-- Desktop Left Sidebar -->
+    <aside class="sidebar neev-glass">
+      <div class="brand">
+        <div class="logo-mark">N</div>
+        <div>
+          <h2>Neev</h2>
+          <p class="subtitle" data-i18n="brand.subtitle">Adaptive Tutor</p>
+        </div>
+      </div>
+
+      <div class="profile-summary-card neev-glass-pill">
+        <div class="plan-item-head">
+          <div>
+            <div id="sidebarProfileName" class="profile-name">Student</div>
+            <div id="sidebarProfileMeta" class="profile-meta">CBSE · Class 10</div>
+          </div>
+          <div class="row-actions" style="gap: 4px;">
+            <button id="themeToggleDesktop" type="button" class="btn btn-ghost btn-sm icon-pill" title="Toggle Light / Dark mode" data-i18n-title="nav.themeTitle">🌙</button>
+            <button id="langToggleDesktop" type="button" class="btn btn-ghost btn-sm" title="Switch English / Bengali" data-i18n-title="nav.langTitle">বাংলা</button>
+          </div>
+        </div>
+      </div>
+
+      <nav class="sidebar-nav" aria-label="Main navigation">
+        <button class="nav-btn active" data-tab="doubt" type="button">
+          <span class="nav-badge badge-doubt" aria-hidden="true">✦</span>
+          <span data-i18n="nav.doubt">Doubt Solver</span>
+        </button>
+        <button class="nav-btn" data-tab="lesson" type="button">
+          <span class="nav-badge badge-lesson" aria-hidden="true">↗</span>
+          <span data-i18n="nav.lesson">Next Lesson</span>
+        </button>
+        <button class="nav-btn" data-tab="revision" type="button">
+          <span class="nav-badge badge-revision" aria-hidden="true">▤</span>
+          <span data-i18n="nav.revision">Revision &amp; Practice</span>
+        </button>
+        <button class="nav-btn" data-tab="pyqs" type="button">
+          <span class="nav-badge badge-pyqs" aria-hidden="true">★</span>
+          <span data-i18n="nav.pyqs">PYQs (10 &amp; 12)</span>
+        </button>
+        <button class="nav-btn" data-tab="assessment" type="button">
+          <span class="nav-badge badge-quiz" aria-hidden="true">◷</span>
+          <span data-i18n="nav.assessment">Quiz, Test &amp; Mock</span>
+        </button>
+        <button class="nav-btn" data-tab="memory" type="button">
+          <span class="nav-badge badge-memory" aria-hidden="true">◉</span>
+          <span data-i18n="nav.memory">Mistake Memory</span>
+          <span id="geniffyMemoryDot" class="memory-dot" title="Geniffy memory synced" aria-hidden="true"></span>
+        </button>
+        <button class="nav-btn" data-tab="teacher" type="button">
+          <span class="nav-badge badge-teacher" aria-hidden="true">⊞</span>
+          <span data-i18n="nav.teacher">Teacher View</span>
+        </button>
+      </nav>
+
+      <button id="desktopLogoutBtn" class="btn btn-ghost btn-block logout-btn" type="button" data-i18n="nav.logout">
+        Log Out
+      </button>
+    </aside>
+
+    <div class="main-column">
+      <!-- Compact Mobile Top Bar -->
+      <header class="mobile-topbar neev-glass">
+        <div class="brand">
+          <div class="logo-mark logo-sm">N</div>
+          <strong>Neev</strong>
+        </div>
+        <div class="mobile-profile-right">
+          <span id="mobileProfileBadge" class="pill neev-glass-pill">Class 10 · CBSE</span>
+          <button id="themeToggleMobile" class="btn btn-ghost btn-sm icon-pill" type="button" title="Toggle Light / Dark mode" data-i18n-title="nav.themeTitle">🌙</button>
+          <button id="langToggleMobile" class="btn btn-ghost btn-sm" type="button" data-i18n-title="nav.langTitle">বাংলা</button>
+          <button id="mobileLogoutBtn" class="btn btn-ghost btn-sm" type="button" data-i18n="nav.logout">Log Out</button>
+        </div>
+      </header>
+
+      <!-- Sticky Countdown Timer Bar (Active during timed assessments) -->
+      <div id="stickyTimerBar" class="sticky-timer hidden">
+        <div>
+          <strong id="timerModeLabel">Quiz in Progress</strong>
+          <span id="timerProgressText" class="muted"></span>
+        </div>
+        <div class="timer-right">
+          <span id="timerCountdown" class="timer-clock">00:00</span>
+          <button id="stickySubmitBtn" type="button" class="btn btn-secondary btn-sm">Submit Now</button>
+        </div>
+      </div>
+
+      <main class="workspace">
+        <div id="setupBanner" class="alert alert-warning hidden">
+          <strong>GENIFFY_API_KEY not configured.</strong> Add your key to <code>.env</code> and restart the server.
+        </div>
+
+        <!-- TAB 0: DOUBT SOLVER (DEFAULT LANDING TAB - FULL-HEIGHT EPHEMERAL CHAT) -->
+        <section id="tab-doubt" class="tab-panel active">
+          <div id="doubtShell" class="doubt-shell is-empty">
+            <div class="doubt-topbar neev-glass">
+              <div>
+                <h2 data-i18n="doubt.title">Doubt Solver</h2>
+                <p id="doubtScopeSubtitle" class="muted">Ask any syllabus doubt by typing or uploading a photo.</p>
+              </div>
+              <button id="clearDoubtChatBtn" type="button" class="btn btn-ghost btn-sm" data-i18n="doubt.clearChat">Clear Chat</button>
+            </div>
+
+            <div class="doubt-ephemeral-bar" data-i18n="doubt.ephemeralBar">
+              Ephemeral Chat: Messages and uploaded images stay in this session only and are cleared on Log Out or when your session ends.
+            </div>
+
+            <div class="doubt-stage">
+              <div class="doubt-stream">
+                <div id="doubtEmptyState" class="doubt-empty-state">
+                  <h1 id="doubtGreetingTitle" class="doubt-greeting-title" data-i18n="doubt.greetingTitle">What doubt can we solve today?</h1>
+                  <p id="doubtGreetingSubtitle" class="doubt-greeting-sub">Type a question or upload a photo for step-by-step help tailored to your Class &amp; Board.</p>
+                  <div id="doubtStarterChips" class="doubt-starter-chips">
+                    <button type="button" class="starter-chip neev-glass-pill" data-prompt="Why do we flip the sign when transposing -7?" data-i18n="doubt.chip1">Sign flip in equations</button>
+                    <button type="button" class="starter-chip neev-glass-pill" data-prompt="Find the discriminant of 2x^2 - 5x - 3 = 0" data-i18n="doubt.chip2">Discriminant of 2x² − 5x − 3</button>
+                    <button type="button" class="starter-chip neev-glass-pill" data-prompt="Why must we convert Celsius to Kelvin in Charles's Law?" data-i18n="doubt.chip3">Celsius vs Kelvin</button>
+                    <button type="button" class="starter-chip neev-glass-pill" data-prompt="When do we use since vs for in English grammar?" data-i18n="doubt.chip4">Since vs For rule</button>
+                  </div>
+                </div>
+
+                <div id="doubtChatLog" class="doubt-chat-log hidden"></div>
+              </div>
+
+              <div class="doubt-composer-wrap">
+                <div class="doubt-composer-inner neev-glass">
+                  <div id="doubtImagePreviewBox" class="image-preview-box hidden">
+                    <img id="doubtImagePreview" alt="Uploaded doubt preview" />
+                    <button id="removeDoubtImageBtn" type="button" class="btn btn-ghost btn-sm" data-i18n="common.removeImage">Remove Image</button>
+                  </div>
+
+                  <form id="doubtForm" class="doubt-form">
+                    <button id="doubtUploadBtn" type="button" class="btn btn-ghost upload-label" title="Upload question image" data-i18n="doubt.uploadImage" data-i18n-title="doubt.uploadTitle">
+                      Upload Image
+                    </button>
+                    <input id="doubtImageInput" type="file" accept="image/png,image/jpeg,image/webp" class="hidden" />
+                    <input id="doubtTextInput" type="text" placeholder="Type your doubt (e.g. Why is d/dx cos(2x) = -2 sin(2x)?)..." data-i18n-placeholder="doubt.placeholder" />
+                    <button id="sendDoubtBtn" type="submit" class="btn btn-primary neev-grad-btn" data-i18n="doubt.askBtn">Ask</button>
+                  </form>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- TAB 1: NEXT LESSON & DYNAMIC LESSON PLAN -->
+        <section id="tab-lesson" class="tab-panel">
+          <div class="desktop-grid-2">
+            <div class="card">
+              <div class="card-header-row">
+                <div>
+                  <h2 data-i18n="lesson.title">Your Next Lesson</h2>
+                  <p class="muted" data-i18n="lesson.subtitle">Tailored to your Class, Board, and past mistake reasons.</p>
+                </div>
+                <div class="row-actions">
+                  <select id="lessonSubjectFilter">
+                    <option value="" data-i18n="common.allSubjects">All Subjects</option>
+                    <option value="Mathematics" data-i18n="common.mathematics">Mathematics</option>
+                    <option value="Physics" data-i18n="common.physics">Physics</option>
+                    <option value="Chemistry" data-i18n="common.chemistry">Chemistry</option>
+                    <option value="English" data-i18n="common.english">English</option>
+                  </select>
+                  <button id="generateLessonBtn" type="button" class="btn btn-primary neev-grad-btn" data-i18n="lesson.loadBtn">
+                    Load Next Lesson
+                  </button>
+                </div>
+              </div>
+              <div id="lessonBody" class="lesson-box">
+                <p class="muted" data-i18n="lesson.emptyBody">Click Load Next Lesson to generate a lesson around your past mistakes.</p>
+              </div>
+
+              <!-- Next Lesson Active Question: Typed OR Handwritten Photo Upload -->
+              <div id="nlQuestionCard" class="practice-drawer hidden">
+                <div class="q-meta">
+                  <span id="nlQSubjectBadge" class="pill">Subject</span>
+                  <span id="nlQTopicBadge" class="pill pill-soft">Topic</span>
+                  <span id="nlQDiffBadge" class="pill pill-soft">Medium</span>
+                </div>
+                <h3 id="nlQuestionPrompt"></h3>
+
+                <form id="nlAnswerForm" class="attempt-form">
+                  <div class="form-row">
+                    <label for="nlAnswerInput" data-i18n="lesson.answerLabel">Type your answer</label>
+                    <input id="nlAnswerInput" type="text" placeholder="Type your final answer (or upload a handwritten photo below)..." data-i18n-placeholder="lesson.answerPlaceholder" />
+                  </div>
+                  <div class="form-row">
+                    <label for="nlReasoningInput" data-i18n="lesson.reasoningLabel">Your steps / reasoning (Optional)</label>
+                    <textarea id="nlReasoningInput" rows="2" placeholder="Explain how you solved it..." data-i18n-placeholder="lesson.reasoningPlaceholder"></textarea>
+                  </div>
+
+                  <div id="nlImagePreviewBox" class="image-preview-box hidden">
+                    <img id="nlImagePreview" alt="Handwritten solution preview" />
+                    <button id="removeNlImageBtn" type="button" class="btn btn-ghost btn-sm" data-i18n="common.removeImage">Remove Image</button>
+                  </div>
+
+                  <div class="row-actions">
+                    <button id="nlUploadBtn" type="button" class="btn btn-ghost" data-i18n="lesson.uploadHandwritten">Upload Handwritten Photo</button>
+                    <input id="nlImageInput" type="file" accept="image/png,image/jpeg,image/webp" class="hidden" />
+                    <button id="nlSubmitBtn" type="submit" class="btn btn-primary neev-grad-btn" data-i18n="lesson.checkAnswer">Check Answer</button>
+                  </div>
+                </form>
+
+                <div id="nlErrorBanner" class="error-text hidden"></div>
+
+                <div id="nlFeedbackBox" class="feedback-box hidden">
+                  <span id="nlFeedbackBadge" class="status-badge"></span>
+                  <div id="nlFeedbackText" class="lesson-box"></div>
+                </div>
+              </div>
+            </div>
+
+            <div class="card">
+              <h2 data-i18n="lesson.planTitle">Dynamic Lesson Plan</h2>
+              <p class="muted" data-i18n="lesson.planSubtitle">Updates automatically after every Suggested Question, PYQ, Quiz, Test, or Mock Test.</p>
+              <div id="lessonPlanList" class="plan-list">
+                <p class="muted" data-i18n="lesson.planLoading">Loading your lesson plan...</p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- TAB 2: REVISION PDFs + SUGGESTED QUESTIONS GROUPED BY TOPIC -->
+        <section id="tab-revision" class="tab-panel">
+          <div class="card">
+            <div class="card-header-row">
+              <div>
+                <h2 data-i18n="revision.title">Revision PDFs &amp; Suggested Questions</h2>
+                <p class="muted" data-i18n="revision.subtitle">Grouped by topic for your Class &amp; Board. Topics linked to recent mistakes are prioritized with a Needs Revision badge.</p>
+              </div>
+              <button id="refreshRevisionBtn" type="button" class="btn btn-ghost" data-i18n="common.refresh">Refresh</button>
+            </div>
+            <div id="revisionList" class="revision-topics-stack"></div>
+
+            <div id="practiceDrawer" class="practice-drawer hidden">
+              <div class="card-header-row">
+                <div>
+                  <span id="practiceTopicBadge" class="pill pill-soft"></span>
+                  <h3 id="practiceQPrompt"></h3>
+                </div>
+                <button id="closePracticeDrawerBtn" type="button" class="btn btn-ghost btn-sm">Close</button>
+              </div>
+              <div id="practiceOptions" class="options-grid"></div>
+              <div class="form-row">
+                <label for="practiceReasoning">Your Steps / Reasoning (Optional)</label>
+                <textarea id="practiceReasoning" rows="2" placeholder="Explain how you solved this..."></textarea>
+              </div>
+              <button id="submitPracticeBtn" type="button" class="btn btn-primary">Submit &amp; Diagnose</button>
+
+              <div id="practiceFeedback" class="feedback-box hidden">
+                <span id="practiceBadge" class="status-badge"></span>
+                <div id="practiceFeedbackText" class="lesson-box"></div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- TAB 3: PYQs (CLASS 10 & 12) -->
+        <section id="tab-pyqs" class="tab-panel">
+          <div class="card">
+            <div class="card-header-row">
+              <div>
+                <h2 data-i18n="pyqs.title">Previous Year Questions (Class 10 &amp; 12)</h2>
+                <p class="muted" data-i18n="pyqs.subtitle">Board-specific PYQs mapped to your syllabus topics.</p>
+              </div>
+              <select id="pyqSubjectFilter">
+                <option value="" data-i18n="common.allSubjects">All Subjects</option>
+                <option value="Mathematics" data-i18n="common.mathematics">Mathematics</option>
+                <option value="Physics" data-i18n="common.physics">Physics</option>
+                <option value="Chemistry" data-i18n="common.chemistry">Chemistry</option>
+                <option value="English" data-i18n="common.english">English</option>
+              </select>
+            </div>
+            <div id="pyqList" class="cards-grid"></div>
+
+            <div id="pyqPracticeBox" class="practice-drawer hidden">
+              <div class="q-meta">
+                <span id="pyqYearBadge" class="pill"></span>
+                <span id="pyqTopicBadge" class="pill pill-soft"></span>
+              </div>
+              <h3 id="pyqPrompt"></h3>
+              <div id="pyqOptions" class="options-grid"></div>
+              <button id="submitPyqBtn" type="button" class="btn btn-primary">Check Answer</button>
+              <div id="pyqFeedback" class="feedback-box hidden">
+                <span id="pyqBadge" class="status-badge"></span>
+                <p id="pyqFeedbackText" class="pre-wrap"></p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- TAB 4: QUIZ, TEST & MOCK TEST -->
+        <section id="tab-assessment" class="tab-panel">
+          <div id="assessmentSetupCard" class="card">
+            <h2 data-i18n="assessment.title">Quiz, Test &amp; Mock Test</h2>
+            <div class="mode-pills">
+              <button class="mode-pill active" data-mode="quiz" type="button" data-i18n="assessment.quizMode">Quiz Mode (MCQ)</button>
+              <button class="mode-pill" data-mode="test" type="button" data-i18n="assessment.testMode">Test Mode (Marks)</button>
+              <button class="mode-pill" data-mode="mock" type="button" data-i18n="assessment.mockMode">Mock Test (Final Exam)</button>
+            </div>
+
+            <div class="grid-3">
+              <div class="form-row">
+                <label for="assessSubject" data-i18n="assessment.subject">Subject</label>
+                <select id="assessSubject">
+                  <option value="Mathematics" data-i18n="common.mathematics">Mathematics</option>
+                  <option value="Physics" data-i18n="common.physics">Physics</option>
+                  <option value="Chemistry" data-i18n="common.chemistry">Chemistry</option>
+                  <option value="English" data-i18n="common.english">English</option>
+                </select>
+              </div>
+
+              <div id="assessDiffRow" class="form-row">
+                <label for="assessDifficulty" data-i18n="assessment.difficulty">Difficulty</label>
+                <select id="assessDifficulty">
+                  <option value="Easy" data-i18n="assessment.easy">Easy (More Time)</option>
+                  <option value="Medium" selected data-i18n="assessment.medium">Medium (Balanced)</option>
+                  <option value="Hard" data-i18n="assessment.hard">Hard (Fastest Timer)</option>
+                </select>
+              </div>
+
+              <div id="quizCountRow" class="form-row">
+                <label for="quizCountInput" data-i18n="assessment.numQuestions">Number of Questions</label>
+                <input id="quizCountInput" type="number" min="1" max="15" value="4" />
+              </div>
+
+              <div id="testMarksRow" class="form-row hidden">
+                <label for="testTotalMarksInput" data-i18n="assessment.totalMarks">Total Marks</label>
+                <input id="testTotalMarksInput" type="number" min="2" max="40" value="10" />
+              </div>
+            </div>
+
+            <div id="markTiersRow" class="mark-tiers-box hidden">
+              <label data-i18n="assessment.allowedMarks">Allowed Mark Tiers for Your Board &amp; Subject:</label>
+              <div id="markTierCheckboxes" class="tier-checkboxes"></div>
+            </div>
+
+            <div id="mockInfoBox" class="alert alert-info hidden" data-i18n="assessment.mockInfo">
+              Generates a structured final-exam pattern question paper matching your Board, Class, and Subject sections.
+            </div>
+
+            <button id="startAssessmentBtn" type="button" class="btn btn-primary" data-i18n="assessment.startBtn">
+              Start Assessment
+            </button>
+          </div>
+
+          <!-- Active Assessment Paper -->
+          <div id="activeAssessmentCard" class="card hidden">
+            <h2 id="activePaperTitle">Assessment</h2>
+            <div id="assessmentQuestionsContainer"></div>
+            <button id="submitAssessmentBtn" type="button" class="btn btn-primary">
+              Submit Answers
+            </button>
+          </div>
+
+          <!-- Post-Attempt Review -->
+          <div id="assessmentReviewCard" class="card hidden">
+            <div class="review-summary">
+              <div>
+                <h2>Post-Attempt Review</h2>
+                <p id="reviewSubtext" class="muted"></p>
+              </div>
+              <div class="score-pill">
+                <span id="reviewScoreText">0 / 0</span>
+                <small id="reviewAccuracyText">0%</small>
+              </div>
+            </div>
+            <div id="reviewQuestionsList" class="review-list"></div>
+            <button id="newAssessmentBtn" type="button" class="btn btn-secondary">
+              Take Another Assessment
+            </button>
+          </div>
+        </section>
+
+        <!-- TAB 5: MISTAKE MEMORY -->
+        <section id="tab-memory" class="tab-panel">
+          <div class="card">
+            <div class="card-header-row">
+              <div>
+                <h2 data-i18n="memory.title">My Mistake Memory</h2>
+                <p class="muted" data-i18n="memory.subtitle">Inspect, update, or erase what Neev remembers about your past mistakes.</p>
+              </div>
+              <div id="memoryActionsRow" class="row-actions">
+                <button id="recallMemoryBtn" type="button" class="btn btn-primary" data-i18n="memory.recallBtn">
+                  What do you remember about me?
+                </button>
+                <button id="forgetMeBtn" type="button" class="btn btn-danger" data-i18n="memory.forgetBtn">
+                  Forget me
+                </button>
+              </div>
+            </div>
+
+            <div id="guestMemoryNotice" class="alert alert-warning hidden" data-i18n="memory.guestNotice">
+              You are in Guest Mode. Mistakes are not saved across sessions. Log out and Sign Up to build persistent mistake memory.
+            </div>
+
+            <div id="memorySignedInBody">
+              <div id="memoryContextBox" class="lesson-box hidden" style="margin-bottom: 14px;"></div>
+              <div class="search-row">
+                <input id="memorySearchInput" type="text" placeholder="Search remembered mistakes (e.g. sign, Kelvin, parallel)..." data-i18n-placeholder="memory.searchPlaceholder" />
+                <button id="memorySearchBtn" type="button" class="btn btn-secondary" data-i18n="memory.searchBtn">Search</button>
+              </div>
+
+              <!-- PART 1: MISTAKE HABITS (REPEATED MISTAKES) -->
+              <div class="memory-section">
+                <h3 class="memory-section-title"><span data-i18n="memory.part1Title">Part 1: Mistake Habits</span> <span class="pill pill-warn" data-i18n="memory.part1Badge">Repeated Mistakes</span></h3>
+                <p class="muted" data-i18n="memory.part1Hint">Click a habit heading to view ways to reduce it and the questions where it happened.</p>
+                <div id="mistakeHabitsList" class="habits-stack">
+                  <p class="muted" data-i18n="memory.habitsInit">Click "What do you remember about me?" to load your mistake habits.</p>
+                </div>
+              </div>
+
+              <!-- PART 2: SMALL MISTAKES (DONE VERY FEW TIMES) -->
+              <div class="memory-section">
+                <h3 class="memory-section-title"><span data-i18n="memory.part2Title">Part 2: Small Mistakes</span> <span class="pill pill-soft" data-i18n="memory.part2Badge">Done Very Few Times</span></h3>
+                <div id="smallMistakesList" class="memories-list">
+                  <p class="muted" data-i18n="memory.smallInit">One-off or infrequent mistakes will appear here.</p>
+                </div>
+              </div>
+
+              <!-- Search results container when searching -->
+              <div id="memorySearchResultsWrap" class="memory-section hidden">
+                <h3 class="memory-section-title" data-i18n="memory.searchResults">Search Results</h3>
+                <div id="memoriesList" class="memories-list"></div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- TAB 6: TEACHER / BATCH VIEW -->
+        <section id="tab-teacher" class="tab-panel">
+          <div class="card">
+            <div class="card-header-row">
+              <div>
+                <h2 data-i18n="teacher.title">Teacher / Batch View</h2>
+                <p class="muted" data-i18n="teacher.subtitle">Most common misconceptions aggregated across students in a batch (grouped by mistake reason &amp; topic).</p>
+              </div>
+              <button id="refreshTeacherBtn" type="button" class="btn btn-primary" data-i18n="teacher.refreshBtn">Refresh Batch Insights</button>
+            </div>
+            <div id="teacherMisconceptionsList" class="memories-list">
+              <p class="muted" data-i18n="teacher.loading">Loading batch misconception insights...</p>
+            </div>
+          </div>
+
+          <div class="card">
+            <h3 data-i18n="teacher.uploadTitle">Upload Shared Batch Syllabus / Notes</h3>
+            <p class="muted" data-i18n="teacher.uploadSub">Upload once into a shared Geniffy batch space (batch_&lt;name&gt;) for your students.</p>
+            <form id="batchUploadForm" class="doubt-form" style="margin-top: 12px;">
+              <input id="batchNameInput" type="text" placeholder="Batch name (e.g. kolkata_cl10)" data-i18n-placeholder="teacher.batchNamePlaceholder" required />
+              <input id="batchFileInput" type="file" accept=".txt,.md,.pdf" required />
+              <button id="batchUploadBtn" type="submit" class="btn btn-secondary" data-i18n="teacher.uploadBtn">Upload to Batch</button>
+            </form>
+            <p id="batchUploadStatus" class="muted" style="margin-top: 8px;"></p>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <!-- Mobile Fixed Bottom Navigation -->
+    <nav class="mobile-bottom-nav" aria-label="Mobile navigation">
+      <button class="m-nav-btn active" data-tab="doubt" type="button" data-i18n="nav.mDoubt">Doubt</button>
+      <button class="m-nav-btn" data-tab="lesson" type="button" data-i18n="nav.mLesson">Lesson</button>
+      <button class="m-nav-btn" data-tab="revision" type="button" data-i18n="nav.mRevision">Revision</button>
+      <button class="m-nav-btn" data-tab="pyqs" type="button" data-i18n="nav.mPyqs">PYQs</button>
+      <button class="m-nav-btn" data-tab="assessment" type="button" data-i18n="nav.mTests">Tests</button>
+      <button class="m-nav-btn" data-tab="memory" type="button" data-i18n="nav.mMemory">Memory</button>
+      <button class="m-nav-btn" data-tab="teacher" type="button" data-i18n="nav.mTeacher">Teacher</button>
+    </nav>
+  </div>
+
+  <script src="/static/translations.js?v=13"></script>
+  <script src="/static/app.js?v=13"></script>
+</body>
+</html>
