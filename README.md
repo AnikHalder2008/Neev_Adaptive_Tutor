@@ -2,7 +2,8 @@
 
 > **Buildathon 2026 by Studio1 · Problem Statement 3 (Education)**  
 > A responsive, PWA-ready adaptive tutor for **CBSE**, **ICSE**, and **State Board** students (Classes 9–12) that remembers **why** each student got something wrong in **Geniffy** and adapts their **Next Lesson**, **Dynamic Lesson Plan**, **Revision PDFs + Suggested Questions**, **PYQs**, **Quizzes**, **Tests**, **Mock Tests**, and **Teacher / Batch Insights** around those mistakes.
-
+## Live Demo
+https://neev-adaptive-tutor.onrender.com/
 ---
 
 ## Where Geniffy Is Used
