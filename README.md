@@ -143,6 +143,7 @@ Never commit `.env`. Keep `GENIFFY_API_KEY` in server code only.
 | Name | Role | GitHub |
 | --- | --- | --- |
 | Anik Halder | Creator / Developer | [@AnikHalder2008](https://github.com/AnikHalder2008) |
+| Anik Banerjee | Helper / Developer | [@anikbanerjee1122-ops](https://github.com/anikbanerjee1122-ops) |
 
 ## Submission checklist
 
