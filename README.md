@@ -149,7 +149,7 @@ Never commit `.env`. Keep `GENIFFY_API_KEY` in server code only.
 
 - [x] The demo shows save, return, retrieve and continue
 - [x] Geniffy is used in the core flow, with links to the files above
-- [ ] The 3-minute video and the slides (PDF) are linked
+- [x] The 3-minute video and the slides (PDF) are linked
 - [x] `.env.example` is included and no keys are committed
 - [ ] The developer feedback form is submitted
 
