@@ -27,7 +27,7 @@
 | | |
 | --- | --- |
 | Video (3 minutes) | `<add link>` |
-| Live app | (https://neev-adaptive-tutor.onrender.com/) |
+| Live app | https://neev-adaptive-tutor.onrender.com/ |
 | Slides (PDF) | [docs/slides.pdf](docs/slides.pdf) |
 | Problem statement | PS-03 · Adaptive Tutoring from Past Mistakes ([all statements](https://www.buildathon.studio1hq.com/problem-statements)) |
 
